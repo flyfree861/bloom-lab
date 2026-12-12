@@ -8,12 +8,12 @@
 // ============================================================
 
 export const firebaseConfig = {
-  apiKey: 'INSERISCI_API_KEY',
-  authDomain: 'INSERISCI.firebaseapp.com',
-  projectId: 'INSERISCI',
-  storageBucket: 'INSERISCI.appspot.com',
-  messagingSenderId: 'INSERISCI',
-  appId: 'INSERISCI',
+  apiKey: 'AIzaSyC3s8mu_4uBfp03ZVJaf0q1fcecens7IzM',
+  authDomain: 'bloom-lab-5cb1c.firebaseapp.com',
+  projectId: 'bloom-lab-5cb1c',
+  storageBucket: 'bloom-lab-5cb1c.firebasestorage.app',
+  messagingSenderId: '912756214717',
+  appId: '1:912756214717:web:1c4808c6e7584046fc60d4',
 };
 
 export const OWNER_EMAIL = 'mazzuoccolo.fabio@gmail.com';

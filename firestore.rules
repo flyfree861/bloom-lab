@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Regole di sicurezza Bloom Lab
-// Sostituisci tua-email@gmail.com con la TUA email Google (la stessa di js/config.js).
+// Titolare: la stessa email di public/js/config.js (OWNER_EMAIL).
 
 service cloud.firestore {
   match /databases/{database}/documents {
