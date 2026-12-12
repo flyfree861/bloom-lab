@@ -51,13 +51,13 @@ function shell() {
     ${store.isDemo ? `<div class="demo-bar">Modalità demo: i dati restano in questo browser. Per usare l'app con il tuo account configura Firebase (vedi la guida).</div>` : ''}
     <div class="layout">
       <aside class="side">
-        <a class="brand" href="#/priorita">${icon('flower')}<span>Bloom Lab</span></a>
+        <a class="brand" href="#/priorita"><img class="brand-mark" src="icons/logo-mark.webp" alt="" width="34" height="34"><span>Bloom Lab</span></a>
         <nav>${NAV.map(([k, l, i]) => `<a href="#/${k}" data-nav="${k}">${icon(i)}<span>${l}</span></a>`).join('')}</nav>
         <div id="syncSide" class="sync"></div>
       </aside>
       <div class="main-wrap">
         <header class="topbar">
-          <a class="brand" href="#/priorita">${icon('flower')}<span>Bloom Lab</span></a>
+          <a class="brand" href="#/priorita"><img class="brand-mark" src="icons/logo-mark.webp" alt="" width="34" height="34"><span>Bloom Lab</span></a>
           <div id="syncTop" class="sync"></div>
           <a class="icon-btn" href="#/impostazioni" data-nav="impostazioni" aria-label="Impostazioni">${icon('gear')}</a>
           <a class="icon-btn" href="#/account" data-nav="account" aria-label="Account">${icon('user')}</a>
@@ -105,7 +105,7 @@ function render(force = true) {
 /* ---------------- schermate di accesso ---------------- */
 function screen(html) {
   app.innerHTML = `<div class="login"><div class="login-card">
-    <div class="logo">${icon('flower')}</div><h1>Bloom Lab</h1>${html}</div></div>`;
+    <img class="logo-full" src="icons/logo.webp" alt="Bloom Lab — Creative Studio" width="240" height="298">${html}</div></div>`;
 }
 const loading = (msg = 'Caricamento…') => screen(`<p class="muted">${msg}</p><div class="spinner"></div>`);
 

@@ -13,7 +13,7 @@ service cloud.firestore {
       return request.auth.token.email.lower();
     }
     function isOwner() {
-      return signedIn() && myEmail() == 'mazzuoccolo.fabio@gmail.com';
+      return signedIn() && myEmail() == 'lamaz1981@gmail.com';
     }
     function userDoc() {
       return /databases/$(database)/documents/users/$(myEmail());

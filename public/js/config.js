@@ -16,4 +16,4 @@ export const firebaseConfig = {
   appId: '1:912756214717:web:1c4808c6e7584046fc60d4',
 };
 
-export const OWNER_EMAIL = 'mazzuoccolo.fabio@gmail.com';
+export const OWNER_EMAIL = 'lamaz1981@gmail.com';

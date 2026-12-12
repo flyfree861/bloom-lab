@@ -1,12 +1,13 @@
 // Service worker: salva l'app sul dispositivo così si apre anche senza internet.
 // I dati invece sono gestiti dalla cache offline di Firestore.
-const VERSION = 'bloomlab-v1';
+const VERSION = 'bloomlab-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './js/app.js', './js/state.js', './js/store.js', './js/config.js', './js/defaults.js',
   './js/calc.js', './js/units.js', './js/ui.js',
   './js/v-orders.js', './js/v-products.js', './js/v-materials.js', './js/v-mixes.js', './js/v-settings.js',
-  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png', './icons/favicon-64.png', './icons/logo-mark.webp', './icons/logo.webp',
 ];
 const FB_SDK = /^https:\/\/www\.gstatic\.com\/firebasejs\//;
 
