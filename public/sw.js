@@ -1,6 +1,6 @@
 // Service worker: salva l'app sul dispositivo così si apre anche senza internet.
 // I dati invece sono gestiti dalla cache offline di Firestore.
-const VERSION = 'bloomlab-v2';
+const VERSION = 'bloomlab-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './js/app.js', './js/state.js', './js/store.js', './js/config.js', './js/defaults.js',
@@ -38,7 +38,8 @@ self.addEventListener('fetch', (e) => {
 
   // file dell'app: prima la rete (per avere gli aggiornamenti), poi la cache se offline
   if (url.origin === self.location.origin && !url.pathname.startsWith('/__/')) {
-    e.respondWith(fetch(req).then((res) => {
+    // cache: 'no-cache' = chiede sempre al server se il file è cambiato (GitHub Pages altrimenti lo tiene 10 minuti)
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html'))));

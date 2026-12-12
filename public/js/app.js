@@ -184,7 +184,16 @@ async function boot() {
 boot();
 
 if ('serviceWorker' in navigator && !store.isDemo && location.protocol === 'https:') {
-  navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW', e));
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+    // controlla se c'è una nuova versione ogni volta che l'app torna in primo piano
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch((e) => console.warn('SW', e));
+  // quando arriva una nuova versione, ricarica una sola volta per mostrarla
+  let reloaded = false;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
 }
 
 // esposto per debug dalla console
