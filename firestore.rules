@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// Regole di sicurezza Bloom Lab
+// Sostituisci tua-email@gmail.com con la TUA email Google (la stessa di js/config.js).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isOwner() {
+      return signedIn() && myEmail() == 'mazzuoccolo.fabio@gmail.com';
+    }
+    function userDoc() {
+      return /databases/$(database)/documents/users/$(myEmail());
+    }
+    // può entrare: la titolare oppure chi ha un profilo in /users
+    function isMember() {
+      return isOwner() || (signedIn() && exists(userDoc()));
+    }
+    function isAdmin() {
+      return isOwner() || (signedIn() && exists(userDoc()) && get(userDoc()).data.role == 'admin');
+    }
+
+    // Accessi: ognuno può leggere il proprio profilo; solo gli amministratori gestiscono gli altri
+    match /users/{email} {
+      allow read: if isMember() || (signedIn() && email == myEmail());
+      allow create, update: if isAdmin();
+      allow update: if signedIn() && email == myEmail()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+      allow delete: if isAdmin() && email != myEmail();
+    }
+
+    // Impostazioni e miscele: tutti leggono, solo gli amministratori modificano
+    match /settings/{id} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+    match /mixes/{id} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+
+    // Dati di lavoro: tutti i membri creano e modificano, solo gli amministratori eliminano
+    match /materials/{id} {
+      allow read, create, update: if isMember();
+      allow delete: if isAdmin();
+    }
+    match /products/{id} {
+      allow read, create, update: if isMember();
+      allow delete: if isAdmin();
+    }
+    match /orders/{id} {
+      allow read, create, update: if isMember();
+      allow delete: if isAdmin();
+    }
+  }
+}
